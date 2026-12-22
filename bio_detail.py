@@ -22,7 +22,7 @@ p=physical, e=emotional, i=intellectual for days since birth
 
 MIT License
 
-Copyright (c) 2025 TigerPointe Software, LLC
+Copyright (c) 2027 TigerPointe Software, LLC
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -97,12 +97,8 @@ def plot_chart(birth=date.today(), plot=date.today(), width=25, days=7):
         out[_p] = '*' if _p in {_e, _i} else 'p'  # '*' for overlapping values
         out[_e] = '*' if _e in {_i, _p} else 'e'
         out[_i] = '*' if _i in {_p, _e} else 'i'
-        print('>' if d == plot else ' ',
-              f'{d:%a %d %b %Y}', ''.join(out),
-              f'{f"{p:+.1%}":>7}',  # nested percentage and alignment formats
-              f'{f"{e:+.1%}":>7}',
-              f'{f"{i:+.1%}":>7}',
-              f'{n:,}')
+        print('>' if d == plot else ' ', f'{d:%a %d %b %Y}', ''.join(out),
+              f'{p:>+7.1%}', f'{e:>+7.1%}', f'{i:>+7.1%}', f'{n:,}')
 
 
 if __name__ == '__main__':
