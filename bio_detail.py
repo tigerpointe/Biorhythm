@@ -111,5 +111,4 @@ if __name__ == '__main__':
         plot_chart(birth=date(year, month, day), width=width, days=days)
     except Exception as e:
         print(f'{type(e).__name__}: {e}')
-    finally:
-        input('Press ENTER to Continue: ')
+    input('Press ENTER to Continue: ')
