@@ -81,7 +81,7 @@ def plot_chart(birth=date.today(), plot=date.today(), width=25, days=7):
     The default output is optimized for a traditional 80x24 console window.
     The chart width and days range can be set to fit your system.
     """
-    width = max(15, (width - 1) | 1)  # rounded down odd minimum value
+    width = max(15, (width - 1) | 1)  # rounded down odd or minimum value
     midwidth = width // 2
     print('BIORHYTHM for Birth Date:', f'{birth:%A, %d %B %Y}')
     print('p=physical, e=emotional, i=intellectual for days since birth')
