@@ -81,7 +81,7 @@ def plot_chart(birth=date.today(), plot=date.today(), width=25, days=7):
     The default output is optimized for a traditional 80x24 console window.
     The chart width and days range can be set to fit your system.
     """
-    width = max(15, width)
+    width = max(15, (width - 1) | 1)  # rounded down minimum odd value
     midwidth = width // 2
     print('BIORHYTHM for Birth Date:', f'{birth:%A, %d %B %Y}')
     print('p=physical, e=emotional, i=intellectual for days since birth')
@@ -89,9 +89,9 @@ def plot_chart(birth=date.today(), plot=date.today(), width=25, days=7):
           '   p   ', '   e   ', '   i   ', 'Day')
     data = get_data(birth=birth, plot=plot, days=days)
     for d, n, p, e, i in data:
-        _p = midwidth + int(p * (midwidth - 1))  # starting from middle zero,
-        _e = midwidth + int(e * (midwidth - 1))  # adds -/+ percentages of
-        _i = midwidth + int(i * (midwidth - 1))  # width toward -100% or +100%
+        _p = midwidth + int(p * midwidth)  # starting from middle zero, adds
+        _e = midwidth + int(e * midwidth)  # -/+ percentages of width toward
+        _i = midwidth + int(i * midwidth)  # -100% or +100%
         out = ['-' if d == plot else ' '] * width
         out[midwidth] = ':'
         out[_p] = '*' if _p in {_e, _i} else 'p'  # '*' for overlapping values
